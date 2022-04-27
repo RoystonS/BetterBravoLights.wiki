@@ -144,7 +144,7 @@ Note that both `AND` and `OR` are 'short-circuiting' operators as of BBL v0.6.0.
 
   - `expr1 OR expr2` will evaluate to `true` if `expr1` is `true` irrespective of the value or error state of `expr2`
   - `expr1 AND expr2` will evaluate to `false` if `expr1` is `false` irrespective of the value or error state of `expr2`.
-  - This has an impact on how erroneous (e.g. missing) `L:` variables are handled. See [Error handling](#error-handling) below.
+  - This has an impact on how erroneous (e.g. missing) `L:` variables are handled. See the [Error handling](Advanced-configuration#error-handling) section of the [advanced configuration page](Advanced-configuration) if you want to know more.
 
 Examples:
 
@@ -257,7 +257,6 @@ In the above picture we can see:
   - we can see the current value of `A:ENG OIL PRESSURE:1, psi` is 37.18. This is less than or equal to 60, which is why the light is lit
   - (that is, engine 2's oil is fine but we have a leak on engine 1, so the light is correctly lit)
 
-
 # I have a new aircraft that Better Bravo Lights doesn't know about. How on earth do I go about configuring it?
 
 It's a good idea not to _guess_ at values such as the threshold for low oil pressure; instead, check the POH, or check in the actual aircraft module itself. The aircraft files `panel.xml` or `cockpit.cfg` are useful files to check as they describe the configurations for on-screen anunciators and/or the red/yellow/green ranges for panel gauges.
@@ -266,130 +265,15 @@ Some third-party aircraft manufacturers are incredibly helpful and provide compl
 
 BBL itself comes with an _experimental_ 'Variable List' user interface. This shows _all_ known variables currently available in the simulator, both `A:` and `L:` variables, which can provide significant help when tracking down the variables that determine whether your light should be on or off.
 
----
+# I want to do something more advanced
 
-# Advanced configuration
+To keep this page from getting even longer we've moved some of more advanced concepts out to a separate page.
 
-This section of the documentation describes more rarely-used settings and goes into more technical detail about some pieces of behaviour:
+So, if you want to know about:
 
-As well as setting the configuration for lights (see the list of Light Names above), some other configuration settings can be made:
+* Inverting the behaviour of lights
+* Configuring a 'master enable' option to enable or disable all your lights based on a condition
+* The gory details of how aircraft, default, user and built-in configuration overrides interact
+* Error-handling when variables don't exist
 
-## `MasterEnable`
-
-This feature is new in BBL v0.7.0 and makes it easy to turn off _all_ Bravo lights until a particular state has been reached - such as the master electrical bus or battery switch being on -
-by specifying a condition which should be added to all lights.
-
-For example, if we want all of lights to turn on only once the main flight controls panel is on, we _could_ write this rather repetitive configuration:
-
-```ini
-[Aircraft.Something]
-MasterWarning = A:CIRCUIT GENERAL PANEL ON, bool == 1 AND L:Generic_Master_Warning_Active == 1
-ParkingBrake = A:CIRCUIT GENERAL PANEL ON, bool == 1 AND A:BRAKE PARKING POSITION, bool == 1
-Door = A:CIRCUIT GENERAL PANEL ON, bool == 1 AND (A:CANOPY OPEN, percent > 0 OR A:EXIT OPEN:0, percent > 0)
-```
-
-Using `MasterEnable` this becomes the much simpler and clearer:
-
-```
-[Aircraft.Something]
-MasterEnable = A:CIRCUIT GENERAL PANEL ON, bool == 1
-
-MasterWarning = L:Generic_Master_Warning_Active == 1
-ParkingBrake = A:BRAKE PARKING POSITION, bool == 1
-Door = A:CANOPY OPEN, percent > 0 OR A:EXIT OPEN:0, percent > 0
-```
-
-`MasterEnable` works by automatically adding its expression (using an `AND`) into every other light expression. When viewing light configurations in the debugger,
-expressions will show that `AND`ed `MasterEnable` configuration explicitly in the expressions it displays.
-
-## `Invert`
-
-This setting takes a comma-separated list of light names and arranges for their logic to be inverted.
-
-For example, if you wanted to operate your Bravo throttle in a dark room, and light each auto-pilot button UNLESS it was activated, you would write:
-
-`Invert = HDG, NAV, APR, REV, ALT, VS, IAS, AUTOPILOT`
-
-It _is_ possible to apply this setting for individual aircraft, but it makes most sense in the `[Default]` section.
-
-Note that when viewing inverted lights in the debugger, their expressions will be shown with an extra `NOT` prefix for the expression: this is how the inverting logic works.
-
-The interaction between `MasterEnable` and `Invert` is such that `Invert`ing behaviour only takes effect after the `MasterEnable` condition has been passed.
-That is, for a configuration of:
-
-```ini
-MasterEnable = EXPRESSION1
-Invert = HDG
-
-HDG = EXPRESSION2
-```
-
-the final expression used for the HDG light will be `EXPRESSION1 AND (NOT (EXPRESSION2))`
-
-
-## Overriding
-
-In general, expressions later on in a config file override expressions earlier on in that file.
-
-So, the effect of writing:
-
-```ini
-[Aircraft.Aircraft1, Aircraft.Aircraft2]
-Light1 = A:SOME VARIABLE, bool == 1
-Light2 = A:OTHER VARIABLE, bool == 1
-
-[Aircraft.Aircraft1]
-Light1 = L:ANOTHER VARIABLE == 1
-```
-
-would be the same as writing:
-
-```ini
-[Aircraft.Aircraft1]
-Light1 = L:ANOTHER VARIABLE == 1
-Light2 = A:OTHER VARIABLE, bool == 1
-
-[Aircraft.Aircraft2]
-Light2 = A:OTHER VARIABLE, bool == 1
-```
-
-Expressions in the user's `Config.ini` file also override those in the built-in configuration file.
-
-BBL will follow this order when trying to find the configuration for a light, and will stop at the first configuration it finds:
-
-1. Specific aircraft section in user `Config.ini`.
-1. Specific aircraft section in built-in configuration.
-1. 'Default' section in user `Config.ini`.
-1. 'Default' section in built-in configuration.
-1. `OFF`
-
-Having located the configuration for a light, BBL will then search for an optional `Invert` value in the same way,
-and then an optional `MasterEnable` value in the same way, and merge all that together into a single expression.
-
-## Error handling
-
-If expression mentions an `A:` variable or `L:` variable that does not (yet) exist, that _part_ of the expression will be considered to be 'in error', as will anything that depends on it.
-(It can't simply treat the value as `0` as that would be misleading.)
-
-For example, if `L:VAR1` exists but `L:VAR2` does not:
-
-- the expression `L:VAR1 + L:VAR2` will itself be considered an error
-- the expression `L:VAR1 OR L:VAR2` will evaluate to `true` if `L:VAR1` is `true` whether `L:VAR2` is `true` or `false` or erroring (due to the short-circuiting `OR` operator)
-- the expression `L:VAR1 AND L:VAR2` will evaluate to `false` if `L:VAR1` is `false` whether `L:VAR2` is `true` or `false` or erroring (due to the short-circuiting `AND` operator)
-
-In summary:
-
-- any arithmetic expression (e.g. `L:VAR1 + 4`) involving an error will evaluate to an error
-- any comparison expression (e.g. `L:VAR1 == 9`) involving an error will evaluate to an error
-- any logical operator (e.g. `L:VAR1 == 9 OR L:VAR2 > 42`) involving an error will evaluate to an error _unless the other side of the operator is able to determine the result by itself_
-
-If the overall expression for a light evaluates to an error, the light will be turned OFF.
-
-The short-circuiting `OR` operator is particularly useful for generating configurations which are resilient to missing variables.
-For instance the configuration `Vacuum = L:VAR1 == 1 OR L:VAR2 == 1 OR L:VAR3 == 1` will light up the VACUUM light if _any_ of `L:VAR1`, `L:VAR2`, `L:VAR3` exist and have the value 1.
-
-## Can I make the gear lights _amber_ coloured?
-
-Technically, yes! You _can_ control the red and green LEDs independently on the gear indicators, so if you were to light both red and green LEDs simultaneously, you'll get an amber/yellow colour. However, I don't know whether Honeycomb officially support this. It's entirely possible that the electronics inside the Bravo have been designed in such a way that lighting both red and green at the same time could _damage_ those LEDs or even another part of the Bravo.  It's unlikely, but completely possible.  I haven't taken a Bravo apart to check, so please be warned that it may possibly be a bad thing to do. If you're confident that it's safe and it's something you want to do, go for it, but I can't accept any responsibility for damage or injury. (Also note that the original software that Honeycomb ships can be configured to drive the red and green LEDs simultaneously, but doesn't ship with any built-in configuration that uses amber. Take from that what you will; BBL is following the same pattern of technically allowing it but not doing it by default.)
-
-
+head on over to the [advanced configuration page](Advanced-configuration).
