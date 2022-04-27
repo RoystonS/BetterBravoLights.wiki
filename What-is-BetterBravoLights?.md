@@ -1,8 +1,8 @@
 Better Bravo Lights (referred to as 'BBL' for short) aims to be a 'better' replacement for the Aerosoft Honeycomb Bravo Throttle lights tool (also known as "the AFC bridge").
 
-Note that BBL is completely standalone and does **not** require the original Honeycomb Bravo lights driver.
+Note that BBL is completely standalone and does **not** require the original Honeycomb Bravo lights software or FSUIPC or spad.next or any other software.
 
-BBL provides a number of significant improvements over the original Aerosoft/Honeycomb Bravo Lights driver:
+BBL provides a number of significant improvements over the original Aerosoft/Honeycomb Bravo Lights software:
 
 ## Multi-aircraft support
 
