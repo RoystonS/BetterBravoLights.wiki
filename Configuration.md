@@ -51,6 +51,7 @@ The light names used in settings lines largely match those found on the Bravo it
   - `GearLGreen`, `GearLRed`
   - `GearCGreen`, `GearCRed`
   - `GearRGreen`, `GearRRed`
+  - If you're reading this and thinking "Cool, I can make amber gear lights", please read the [amber gear lights](Amber) page before doing that!
 - Annunciator lights
   - `MasterWarning`, `EngineFire`, `LowOilPressure`, `LowFuelPressure`, `AntiIce`, `StarterEngaged`, `APU`
   - `MasterCaution`, `Vacuum`, `LowHydPressure`, `AuxFuelPump`, `ParkingBrake`, `LowVolts`, `Door`
