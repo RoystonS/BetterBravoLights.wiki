@@ -219,7 +219,8 @@ The light names largely match those found on the Bravo itself:
 
 Whilst Better Bravo Lights is running, it'll show an icon in the system tray. Right-click that and click 'Debugger'. A diagnostics window will open up, showing the status of each light. Clicking on the radio button next to a light will show the configured expression and the current values of all the variables mentioned in the expression.
 
-![](./DebuggerUI.png)
+![image](https://user-images.githubusercontent.com/19773/165490051-c20525c6-dd9a-4452-a8b3-0ebbfdbb6211.png)
+
 In the above picture we can see:
 
 - several autopilot and annunciator lights are lit: these are shown in red
