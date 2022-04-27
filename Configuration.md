@@ -1,4 +1,4 @@
-# Better Bravo Lights - Configuration
+# Configuring Better Bravo Lights
 
 Configuring Better Bravo Lights (BBL) is simply a matter of editing the `Config.ini` file. You don't need to restart Better Bravo Lights or your flight. BBL monitors `Config.ini` for changes live and automatically reconfigures itself when the file is changed.
 
