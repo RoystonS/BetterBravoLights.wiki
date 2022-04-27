@@ -6,5 +6,5 @@ Welcome to Better Bravo Lights (BBL), a tool to manage the lights on your Honeyc
 * [How do I install it?](Installation)
 * [How do I configure it?](Configuration)
 * [FAQ](FAQ)
-* [Acknowledgement of third party libraries used by BBL](Third Party Dependencies)
+* [Acknowledgement of third party libraries used by BBL](Third%20Party%20Dependencies)
 
