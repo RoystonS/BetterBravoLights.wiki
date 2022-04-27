@@ -7,7 +7,7 @@ You may have been directed to this page when attempting to install _Better Bravo
 Something else (not BetterBravoLights!) that you previously installed has
 _corrupted_ one of your Flight Simulator configuration files; specifically, a file called `exe.xml` which controls the other programs that Flight Simulator launches when the simulator starts.
 
-(Yes, this shouldn't happen, but some installation program out is regularly corrupting `exe.xml` files.)
+(Yes, this shouldn't happen, but _some_ naughty installation program out there is regularly corrupting `exe.xml` files.)
 
 In order for Better Bravo Lights to install itself properly - by arranging for itself to be auto-launched when the simulator starts - it needs to modify that file. But if that file is _already_ corrupt, Better Bravo Lights can't safely modify it and will refuse to try to install.
 
