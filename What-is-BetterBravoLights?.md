@@ -22,7 +22,7 @@ BBL comes with a complete set of configurations for all of the aircraft that com
 
 ## Support for addons
 
-BBL supports both "A: variables" and "L: variables". Putting the technojargon to one side, if you want to make the MASTER WARNING and MASTER CAUTION lights work, you need a tool that can read "L: variables" from MSFS. AFC Bridge only supports "A: variables" and so can't do this.
+BBL supports both "A: variables" and "L: variables". Putting the technojargon to one side, if you want to make the MASTER WARNING and MASTER CAUTION lights work, you need a tool that can read "L: variables" from MSFS. Almost every piece of state used by the FlyByWire A32NX aircraft is an "L: variable". AFC Bridge only supports "A: variables" and so is of limited use in practice.
 
 ## Easy configuration
 
