@@ -1,4 +1,6 @@
-Installing BetterBravoLights is very easy:
+# How do I install Better Bravo Lights?
+
+Installing Better Bravo Lights is very easy:
 
 1. download it from flightsim.to: https://flightsim.to/file/21253/better-bravo-lights
 1. unpack the zip (anywhere you like: it does _not_ need to go in the Community folder)
