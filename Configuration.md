@@ -2,7 +2,9 @@
 
 Important note:
 
-This page describes how to change how Better Bravo Lights (BBL) maps the state of the simulator to the lights on your Bravo Throttle. You don't need to read any of this page if all you want to do is to get BBL working. You only need the content here if you need to configure an aircraft that BBL doesn't know about or want to change how a light works.
+This page describes how to configure the way in which Better Bravo Lights (BBL) takes what's happening in Flight Simulator and reflects that via lights on your Bravo Throttle.
+
+If all you want to do is to get BBL working, you don't need to read _any_ of this page; you only need the content here if you need to configure an aircraft that BBL doesn't know about or want to change how a light works.
 
 If you make some useful configuration entries, please [share it with us on GitHub](https://github.com/RoystonS/BetterBravoLights/issues/new/choose) and we'll look at adding them to the default configuration for others to use!
 
