@@ -10,7 +10,7 @@ If you make some useful configuration entries, please [share it with us on GitHu
 
 As of v0.7.0, BBL has _two_ configuration files for describing the behaviour of lights:
 
-1. an internal `Config.Builtin.ini` file which contains the configuration entries that BBL ships with; this lives in the `Program` folder.
+1. an internal `Config.Builtin.ini` file which contains the configuration entries that BBL ships with; this lives in the `Program` folder and you should not modify it.
 2. a user-modifiable `Config.ini` file which is for your personal overrides.
 
 Whenever BBL looks up a configuration value, entries in the user `Config.ini` file override those of the built-in `Config.Builtin.ini` file.
