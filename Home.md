@@ -1,0 +1,3 @@
+# BetterBravoLights
+
+* [Configuration](Configuration)
