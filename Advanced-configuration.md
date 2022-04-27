@@ -1,4 +1,4 @@
-The vast majority of people using Better Bravo Lights (BBL) will not need the information in this page.  It simply serves as an addendum to the basic [Configuration](Configuration) page, providing details of more advanced features and behaviour.
+The vast majority of people using Better Bravo Lights (BBL) will not need the information in this page.  It simply serves as an addendum to the basic [Configuration](Configuration) page, providing details of more advanced features and behaviour. It'll make little sense if you haven't read the basic page first.
 
 # Advanced configuration
 
