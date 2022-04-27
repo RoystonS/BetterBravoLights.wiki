@@ -215,8 +215,9 @@ LowVolts = A:ELECTRICAL MAIN BUS VOLTAGE:3, volts < 14
 ```
 would specify different configurations for the 'Low Oil Pressure' and 'Low Volts' lights for the TBM930 and DA40 aircraft.
 
-In an extension to standard `.ini`file syntax, you can define multiple sections at the same time, to reduce duplication, by comma-separating the section names, and the same
-section name can appear multiple times.
+### Avoiding repetition
+
+It's common for multiple aircraft to share some configuration. For instance, if an aircraft has floats and skis variants, then technically it's 3 different aircraft as far as Flight Simulator is concerned.  We don't want to duplicate our configuration for that aircraft 3 times, so, in an extension to standard `.ini`file syntax, BBL allows you to target multiple sections at the same time, by comma-separating the section names.  You can also use the same section name multiple times in a file.
 
 For instance:
 
@@ -245,18 +246,25 @@ Light3 = L:ANOTHER VARIABLE == 1
 Light1 = A:SOME VARIABLE, bool == 1
 Light2 = A:OTHER VARIABLE, bool == 1
 ```
-
-but without the duplication.
+but without duplicating information.
 
 ### 'Default' section
 
-Configuration in a `[Default]` section will automatically apply to every aircraft unless an aircraft overrides a light.
+Some pieces of lights configuration are so common that they should simply apply to all aircraft by default unless an aircraft specifically overrides that configuration.  This is where the section named `Default` comes in.
 
-If you're flying with an aircraft that BBL is not specifically configured for, only the entries in the Default section will take effect.
+For instance, it's pretty obvious that we should turn on the 'Auto Pilot' light if the simulator tells us that the auto pilot is enabled. So, instead of adding the setting
 
-# How do I debug the configuration?
+`AUTOPILOT = A:AUTOPILOT MASTER, percent over 100 == 1`
 
-Whilst Better Bravo Lights is running, it'll show an icon in the system tray. Right-click that and click 'Debugger'. A diagnostics window will open up, showing the status of each light. Clicking on the radio button next to a light will show the configured expression and the current values of all the variables mentioned in the expression.
+to _every_ aircraft, we simply add it once to the `Default` section.  And indeed, BBL ships with this exact rule in its built-in configuration.
+
+Some more complex aircraft - with multiple autopilots or where an aircraft producer isn't using the standard `AUTOPILOT MASTER` variable - override this rule, but on the whole this rule works for almost every aircraft so it makes sense to put it in `Default`.
+
+Note that if you're flying with an aircraft that BBL has _no_ specific configured for, _only_ the entries in the Default section will take effect.
+
+# How can I tell whether my lights expressions are working or not? How do I 'debug' my configuration?
+
+Whilst Better Bravo Lights is running, it'll show a light-bulb icon in the system tray. Right-click that and click 'Debugger'. A diagnostics window will open up, showing the status of each light. Clicking on the radio button next to a light will show the configured expression and the current values of all the variables mentioned in the expression.
 
 ![image](https://user-images.githubusercontent.com/19773/165490051-c20525c6-dd9a-4452-a8b3-0ebbfdbb6211.png)
 
