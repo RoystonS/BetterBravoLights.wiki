@@ -2,8 +2,6 @@
 
 Better Bravo Lights (BBL) is entirely controlled by a couple of text files, described below.
 
-It's a good idea not to _guess_ at values such as the threshold for low oil pressure; instead, check the POH, or check in the actual aircraft module itself. (`panel.xml` or `cockpit.cfg` are good files to check as they describe annunciator configurations or the red/yellow/green ranges for panel gauges.)
-
 If you make some useful configuration entries, please [share it with us on GitHub](https://github.com/RoystonS/BetterBravoLights/issues/new/choose) and we'll look at adding them to the default configuration for others to use!
 
 ## Configuration Files
@@ -230,6 +228,10 @@ In the above picture we can see:
   - we can see the current value of `A:ENG OIL PRESSURE:1, psi` is 37.18. This is less than or equal to 60, which is why the light is lit
   - (that is, engine 2's oil is fine but we have a leak on engine 1, so the light is correctly lit)
 
-## I have a new aircraft that Better Bravo Lights doesn't know about. How do I find out what variables and values it uses?
+## I have a new aircraft that Better Bravo Lights doesn't know about. How on earth do I go about configuring it?
 
-In BBL v0.7.0 there is a new _experimental_ 'Variable List' user interface. This shows _all_ known variables, both `A:` and `L:` variables
+It's a good idea not to _guess_ at values such as the threshold for low oil pressure; instead, check the POH, or check in the actual aircraft module itself. The aircraft files `panel.xml` or `cockpit.cfg` are useful files to check as they describe the configurations for on-screen anunciators and/or the red/yellow/green ranges for panel gauges.
+
+Some third-party aircraft manufacturers are incredibly helpful and provide complete lists of their custom variables. FlyByWire provide this list for the A32X, for instance: https://github.com/flybywiresim/a32nx/blob/master/docs/a320-simvars.md. Most, however, don't document their variables, so you're likely to have to poke around and figure things out the hard way.
+
+BBL itself comes with an _experimental_ 'Variable List' user interface. This shows _all_ known variables currently available in the simulator, both `A:` and `L:` variables, which can provide significant help when tracking down the variables that determine whether your light should be on or off.
