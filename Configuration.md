@@ -1,6 +1,8 @@
 # Configuring Better Bravo Lights
 
-Configuring Better Bravo Lights (BBL) is simply a matter of editing the `Config.ini` file. You don't need to restart Better Bravo Lights or your flight. BBL monitors `Config.ini` for changes live and automatically reconfigures itself when the file is changed.
+Better Bravo Lights (BBL) is entirely controlled by a couple of `Config.ini` files. There's one internal file called `Config.Builtin.ini` which contains the built-in configuration - which you shouldn't change - and another called simply `Config.ini`, where you can put your own extra configuration and override the built-in configuration.
+
+Reconfiguring BBL is simply a matter of editing the `Config.ini` file; you don't need to restart BBL or your flight. BBL monitors `Config.ini` for changes constantly and automatically reconfigures itself when the file is changed.
 
 It's a good idea not to _guess_ at values such as the threshold for low oil pressure; instead, check the POH, or check in the actual aircraft module itself. (`panel.xml` or `cockpit.cfg` are good files to check as they describe annunciator configurations or the red/yellow/green ranges for panel gauges.)
 
