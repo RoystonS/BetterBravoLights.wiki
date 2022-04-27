@@ -1,8 +1,6 @@
 # Configuring Better Bravo Lights
 
-Better Bravo Lights (BBL) is entirely controlled by a couple of `Config.ini` files. There's one internal file called `Config.Builtin.ini` which contains the built-in configuration - which you shouldn't change - and another called simply `Config.ini`, where you can put your own extra configuration and override the built-in configuration.
-
-Reconfiguring BBL is simply a matter of editing the `Config.ini` file; you don't need to restart BBL or your flight. BBL monitors `Config.ini` for changes constantly and automatically reconfigures itself when the file is changed.
+Better Bravo Lights (BBL) is entirely controlled by a couple of text files, described below.
 
 It's a good idea not to _guess_ at values such as the threshold for low oil pressure; instead, check the POH, or check in the actual aircraft module itself. (`panel.xml` or `cockpit.cfg` are good files to check as they describe annunciator configurations or the red/yellow/green ranges for panel gauges.)
 
@@ -10,14 +8,14 @@ If you make some useful configuration entries, please [share it with us on GitHu
 
 ## Configuration Files
 
-As of v0.7.0, BBL has _two_ configuration files for describing the behaviour of lights:
+BBL has _two_ configuration files for describing the behaviour of lights:
 
 1. an internal `Config.Builtin.ini` file which contains the configuration entries that BBL ships with; this lives in the `Program` folder and you should not modify it.
-2. a user-modifiable `Config.ini` file which is for your personal overrides.
+2. a user-modifiable `Config.ini` file which you can edit to add your own personal configuration to override the built-in configuration or add new aircraft.
 
 Whenever BBL looks up a configuration value, entries in the user `Config.ini` file override those of the built-in `Config.Builtin.ini` file.
 
-The intention is that you should carry your `Config.ini` file from one release of BBL to another, and that file should contain as little as possible. If you find yourself maintaining a large set of configuration, please [contact the BBL authors to see if you can get some of that configuration adopted by the product](https://github.com/RoystonS/BetterBravoLights/issues/new/choose).
+The intention is that you should carry your `Config.ini` file from one release of BBL to another, and that file should contain as little as possible. If you find yourself maintaining a large set of configuration, please [contact the BBL authors to see if you can get some of that configuration adopted and maintained in the product](https://github.com/RoystonS/BetterBravoLights/issues/new/choose) so that others can share your work.
 
 ## Configuration Syntax
 
