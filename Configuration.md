@@ -1,12 +1,14 @@
 # Configuring Better Bravo Lights
 
-Better Bravo Lights (BBL) is entirely controlled by a couple of text files, described below.
+Important note:
+
+This page describes how to change how Better Bravo Lights (BBL) maps the state of the simulator to the lights on your Bravo Throttle. You don't need to read any of this page if all you want to do is to get BBL working. You only need the content here if you need to configure an aircraft that BBL doesn't know about or want to change how a light works.
 
 If you make some useful configuration entries, please [share it with us on GitHub](https://github.com/RoystonS/BetterBravoLights/issues/new/choose) and we'll look at adding them to the default configuration for others to use!
 
 ## Configuration Files
 
-BBL has _two_ configuration files for describing the behaviour of lights:
+BBL has _two_ configuration files for controlling the behaviour of lights:
 
 1. an internal `Config.Builtin.ini` file which contains the configuration entries that BBL ships with; this lives in the `Program` folder and you should not modify it.
 2. a user-modifiable `Config.ini` file which you can edit to add your own personal configuration to override the built-in configuration or add new aircraft.
