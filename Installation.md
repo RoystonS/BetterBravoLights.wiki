@@ -14,6 +14,6 @@ Note: Better Bravo Lights does _not_ require FSUIPC or spad.next or any other so
 
 # What else do I need to do? How do I configure it?
 
-BBL comes with specific configurations for every aircraft bundled with MSFS, and a few more. If you're using one of those aircraft, there's probably no other configuring to do.
+BBL comes with specific configurations for every aircraft bundled with MSFS, and a few more. If you're using one of those aircraft, there's probably nothing else that you need to do.
 
 If, however, you want to change the configuration for existing aircraft, or want to add configuration for new aircraft, there's a [detailed configuration page](./Configuration) you can consult.
