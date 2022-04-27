@@ -14,4 +14,4 @@ Note: Better Bravo Lights v0.6.0+ _no longer requires or uses FSUIPC_. It now co
 
 Firstly: you may not need to. The configuration that comes with it has specific configurations for every aircraft that comes with all versions of MSFS, and a few more.
 
-But if you want to change the configuration for existing aircraft or to add configuration for other aircraft, there's a [detailed configuration page](./configuration.md) to consult.
+But if you want to change the configuration for existing aircraft or to add configuration for other aircraft, there's a [detailed configuration page](./Configuration) you can consult.
