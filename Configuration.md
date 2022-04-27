@@ -106,9 +106,9 @@ Examples:
 * `LowVolts = A:ELECTRICAL MAIN BUS VOLTAGE, volts < 26`
 * `LowHydPressure = OFF`
 
-#### Comparisons
+#### Comparison operators
 
-BBL supports the 6 standard comparison operations:
+BBL supports the 6 standard comparison operators:
 
   - `<` (less than)
   - `<=` (less than or equal to)
@@ -134,18 +134,17 @@ It also understands the standard BODMAS/BIDMAS/PEMDAS order of operations, meani
 
 BBL supports the standard logical operators:
 
-  - `AND` (which can also be written as `&&` if you prefer)
-  - `OR` (which can also be written as `||` if you prefer)
+  - `AND` (which can also be written as `&&`)
+  - `OR` (which can also be written as `||`)
   - `NOT`
 
-Similar to the order of operations for arithmetic operators, `AND` binds more tightly than `OR`, so BBL will treat `a OR b AND c OR d` as if you'd written `a OR (b AND c) OR d`,
-so you can use parentheses/brackets to override this.
+Similar to the order of operations for arithmetic operators, `AND` binds more tightly than `OR`, so BBL will treat `a OR b AND c OR d` as if you'd written `a OR (b AND c) OR d`, and you can use parentheses/brackets to override this.
 
 Note that both `AND` and `OR` are 'short-circuiting' operators as of BBL v0.6.0. This means that if one side of the value is enough to determine the overall result of the expression, the other side of the value is irrelevant. For example:
 
   - `expr1 OR expr2` will evaluate to `true` if `expr1` is `true` irrespective of the value or error state of `expr2`
   - `expr1 AND expr2` will evaluate to `false` if `expr1` is `false` irrespective of the value or error state of `expr2`.
-  - This has an impact on how erroneous (e.g. missing) `L:` variables are handled. See 'Error Handling' below.
+  - This has an impact on how erroneous (e.g. missing) `L:` variables are handled. See [Error handling](#error-handling) below.
 
 Examples:
 
