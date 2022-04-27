@@ -203,6 +203,18 @@ Configuration for a specific aircraft is found in a section named `[Aircraft.<ai
 Aircraft names need to be specified _precisely_ and should be the internal name used inside Flight Simulator, such as `Asobo_Pitts` or `Asobo_Savage_ShockUltra_Skis`.
 You can find the exact name of your current aircraft by looking in the top right of the BBL lights debugging screen.
 
+For example, 
+```ini
+[Aircraft.Asobo_TBM930]
+LowOilPressure = A:ENG OIL PRESSURE:1, psi < 105
+LowVolts = A:ELECTRICAL MAIN BUS VOLTAGE, volts < 28
+
+[Aircraft.Asobo_DA40_TDI]
+LowOilPressure = A:GENERAL ENG OIL PRESSURE:1, bar <= 2.3
+LowVolts = A:ELECTRICAL MAIN BUS VOLTAGE:3, volts < 14
+```
+would specify different configurations for the 'Low Oil Pressure' and 'Low Volts' lights for the TBM930 and DA40 aircraft.
+
 In an extension to standard `.ini`file syntax, you can define multiple sections at the same time, to reduce duplication, by comma-separating the section names, and the same
 section name can appear multiple times.
 
