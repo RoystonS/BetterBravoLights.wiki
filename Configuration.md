@@ -56,7 +56,7 @@ The light names used in settings lines largely match those found on the Bravo it
   - `MasterWarning`, `EngineFire`, `LowOilPressure`, `LowFuelPressure`, `AntiIce`, `StarterEngaged`, `APU`
   - `MasterCaution`, `Vacuum`, `LowHydPressure`, `AuxFuelPump`, `ParkingBrake`, `LowVolts`, `Door`
 
-BBL doesn't care about upper- or lower-case, so you can write these as `EngineFire`, `enginefire`, `ENGINEFIRE` or `EnGineFiRE`, as you like.
+(BBL is case-sensitive, so you need to write `AUTOPILOT`, not `AutoPilot` or `AuToPiLOT`.)
 
 As well as controlling lights, settings lines can also control some other settings; these are described in the 'Advanced settings' section below.
 
